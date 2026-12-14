@@ -1,0 +1,23 @@
+{
+  "nombre_rockola": "TECNOPLAY ROKOLA",
+  "ruta_musica": "C:/Users/abrah/OneDrive/Desktop/Memoria Usb",
+  "rclone_remoto": "gdrive",
+  "carpeta_montaje_drive": "C:\\Rockola_CoDi_Hackaton\\Drive_Musica",
+  "puerto_com": "COM17",
+  "pulsos_monedero_por_credito": 1,
+  "creditos_por_moneda": 1,
+  "creditos_por_cancion": 1,
+  "costo_adelantar": 2,
+  "random_gratis_activo": true,
+  "random_gratis_minutos": 15,
+  "solo_random_si_esta_libre": true,
+  "escala_letrero_sup": 1.0,
+  "velocidad_letrero_sup": 95.0,
+  "escala_firma_inf": 1.1,
+  "margen_firma_x": 28,
+  "margen_firma_y": 16,
+  "volumen_porcentaje": 11,
+  "volumen_maximo": 100,
+  "pin_activo": false,
+  "pin_codigo": "1234"
+}

@@ -1,0 +1,10 @@
+{
+  "id_evento": "WH-1797220041-2",
+  "recibido_en": 1797220041,
+  "type": "codi.qr.payment_received",
+  "amount": 0,
+  "creditos": 1,
+  "numRef": "",
+  "codiQrId": "",
+  "transactionId": ""
+}
