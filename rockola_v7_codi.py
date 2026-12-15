@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 rockola_v7_codi.py
-SOFTWARE OFICIAL - ROCKOLAS TECNOPLAY (v7 Final + Integracion CoDiPay)
+SOFTWARE OFICIAL - ROCKOLAS TECNOPLAY (v7 Final + Integracion RockoPay MX)
 Incluye:
 1. Indice persistente de biblioteca en disco (SQLite) + escaneo en segundo plano para arranque rapido.
 2. Guardado atomico con respaldo .bak para config_rokola.json y estado_rokola.json (incluye cola y rola activa).
@@ -10,7 +10,7 @@ Incluye:
 5. Auto-repeticion continua al mantener pulsados botones direccionales o de volumen.
 6. Diagnostico en vivo del Arduino Uno, ultimo comando serial y reescaneo de puertos COM.
 7. Configuracion de creditos por moneda/cancion, PIN opcional e historial de cortes de caja.
-8. Sincronizacion automatica de creditos CoDiPay + recuadro QR con ajuste por VOL+ / VOL-.
+8. Sincronizacion automatica de creditos RockoPay MX + recuadro QR con ajuste por VOL+ / VOL-.
 """
 
 import array
@@ -85,7 +85,7 @@ MAX_PAQUETES_CODI = 20
 
 FPS = 30
 BAUDIOS = 115200
-VERSION_APP = "v7.2 CoDiPay"
+VERSION_APP = "v7.2 RockoPay MX"
 
 LETRAS_ABC = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ["#"]
 EXTENSIONES_AUDIO = (".mp3", ".wav", ".ogg")
@@ -228,7 +228,7 @@ def guardar_json_seguro(ruta, data):
             pass
 
 # ---------------------------------------------------------------------------
-# Superficie QR CoDiPay en Pygame (sin ventanas externas)
+# Superficie QR RockoPay MX en Pygame (sin ventanas externas)
 # ---------------------------------------------------------------------------
 def crear_superficie_qr(texto_qr, tamano=210):
     sup = pygame.Surface((tamano, tamano), pygame.SRCALPHA)
@@ -1041,14 +1041,14 @@ def main():
         nonlocal qr_overlay_activo, qr_paquetes, qr_overlay_cerrar_en
         if qr_overlay_activo:
             cerrar_qr_overlay()
-            notificar("QR CoDiPay cerrado", 1.4)
+            notificar("QR cerrado", 1.4)
             return
 
         qr_paquetes = 1
         qr_overlay_cerrar_en = 0.0
         generar_cobro_qr_por_paquetes(qr_paquetes)
         qr_overlay_activo = True
-        notificar("QR CoDiPay listo (VOL+ / VOL- ajusta creditos)", 2.4)
+        notificar("QR listo (VOL+ / VOL- ajusta creditos)", 2.4)
 
     def ajustar_paquetes_qr_codi(delta):
         nonlocal qr_paquetes
@@ -1121,7 +1121,7 @@ def main():
         estado["creditos_desde_codi_corte"] = int(estado.get("creditos_desde_codi_corte", 0)) + ganados
         creditos_anim.append((time.time(), ganados))
         rep_sonido_beep()
-        notificar(f"+{ganados} credito(s) CoDiPay", 2.8)
+        notificar(f"+{ganados} credito(s) RockoPay MX", 2.8)
         guardar_estado_completo()
 
         if qr_overlay_activo:
@@ -1590,7 +1590,7 @@ def main():
                 confirmar_pago_qr_en_overlay()
             elif ev in ("BTN:SALTAR", "BTN:CONFIG"):
                 cerrar_qr_overlay()
-                notificar("QR CoDiPay cerrado", 1.4)
+                notificar("QR cerrado", 1.4)
             return
 
         if ev == "BTN:CONFIG":
@@ -1884,7 +1884,7 @@ def main():
                 if evento.key == pygame.K_ESCAPE:
                     if qr_overlay_activo:
                         cerrar_qr_overlay()
-                        notificar("QR CoDiPay cerrado", 1.4)
+                        notificar("QR cerrado", 1.4)
                     elif pidiendo_pin:
                         pidiendo_pin = False
                     elif modo_abecedario:
@@ -2463,7 +2463,7 @@ def main():
             lineas_aud = [
                 f"Creditos en corte actual: {estado['creditos_corte_actual']}",
                 f"  - Por Monedero: {estado['creditos_desde_monedero_corte']}",
-                f"  - Por CoDiPay: {estado.get('creditos_desde_codi_corte', 0)}",
+                f"  - Por RockoPay MX: {estado.get('creditos_desde_codi_corte', 0)}",
                 f"Ultimo corte: {txt_hist}",
                 "",
                 f"Arduino ({config['puerto_com']}): {estado_ard}",
@@ -2561,7 +2561,7 @@ def main():
         pantalla.blit(surf_firma_sombra, (xf + 2, yf + 2))
         pantalla.blit(surf_firma, (xf, yf))
 
-        # Recuadro QR CoDiPay dibujado encima de la rockola con ajuste por VOL+ / VOL-
+        # Recuadro QR RockoPay MX dibujado encima de la rockola con ajuste por VOL+ / VOL-
         if qr_overlay_activo:
             velo_qr = pygame.Surface((ANCHO, ALTO), pygame.SRCALPHA)
             velo_qr.fill((0, 0, 0, 155))
@@ -2575,7 +2575,7 @@ def main():
             pantalla.blit(crear_panel_sombra(bw_q, bh_q, 18, PANEL, (0, 0, 0, 140), 8), (bx_q, by_q))
             pygame.draw.rect(pantalla, ACENTO, (bx_q, by_q, bw_q, bh_q), 3, border_radius=18)
 
-            t_q1 = fuente_sub.render("PAGA CON CODI / PEY", True, ACENTO)
+            t_q1 = fuente_sub.render("COBRO CODI (API PEY)", True, ACENTO)
             pantalla.blit(t_q1, (bx_q + bw_q // 2 - t_q1.get_width() // 2, by_q + 14))
 
             monto_str = formatear_monto_mxn(qr_overlay_cobro.get("amount", MONTO_PAQUETE_CODI))

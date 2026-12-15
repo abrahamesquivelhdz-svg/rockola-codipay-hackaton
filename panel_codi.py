@@ -1,4 +1,4 @@
-import json
+﻿import json
 import tkinter as tk
 from pathlib import Path
 from consumidor_eventos import procesar_evento_pendiente, _cargar_saldo
@@ -12,7 +12,7 @@ COBRO_FILE = BASE_DIR / "cobro_actual.json"
 class PanelCoDi:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Rockola CoDiPay - Panel Integrado")
+        self.root.title("RockoPay MX - Panel CoDi (API Pey)")
         self.root.geometry("470x700")
         self.root.configure(bg="#12161f")
 
@@ -24,7 +24,7 @@ class PanelCoDi:
     def _construir_ui(self) -> None:
         tk.Label(
             self.root,
-            text="ROCKOLA CODIPAY",
+            text="ROCKOPAY MX",
             font=("Segoe UI", 20, "bold"),
             fg="#00e5ff",
             bg="#12161f",
@@ -32,7 +32,7 @@ class PanelCoDi:
 
         self.lbl_creditos = tk.Label(
             self.root,
-            text="SALDO CODI: 0 CREDITOS",
+            text="SALDO DISPONIBLE: 0 CREDITOS",
             font=("Segoe UI", 13, "bold"),
             fg="#22c55e",
             bg="#12161f",
@@ -111,7 +111,7 @@ class PanelCoDi:
 
         tk.Button(
             self.root,
-            text="GENERAR NUEVO QR ($10 MXN)",
+            text="GENERAR NUEVO QR ($0.01 MXN)",
             font=("Segoe UI", 10, "bold"),
             bg="#4f46e5",
             fg="#ffffff",
@@ -126,7 +126,7 @@ class PanelCoDi:
     def _refrescar_saldo(self) -> None:
         saldo = _cargar_saldo()
         creditos = int(saldo.get("creditos_disponibles", 0) or 0)
-        self.lbl_creditos.config(text=f"SALDO CODI: {creditos} CREDITOS")
+        self.lbl_creditos.config(text=f"SALDO DISPONIBLE: {creditos} CREDITOS")
 
     def _dibujar_qr(self, texto: str) -> None:
         self.canvas_qr.delete("all")
@@ -153,7 +153,7 @@ class PanelCoDi:
             self.canvas_qr.create_text(
                 120,
                 120,
-                text=f"QR CODI SIMULADO\n\n{texto}",
+                text=f"QR DE PRUEBA (CODI / PEY)\n\n{texto}",
                 fill="#0f172a",
                 font=("Consolas", 9, "bold"),
                 width=210,
@@ -162,7 +162,7 @@ class PanelCoDi:
 
     def _nuevo_cobro(self) -> None:
         res = self.cliente.crear_qr_codi(
-            amount=10,
+            amount=0.01,
             concept="Rocola 3 creditos",
             creditos=3,
             expiration=360,
@@ -217,3 +217,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+

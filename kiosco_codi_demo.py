@@ -1,4 +1,4 @@
-import json
+﻿import json
 import tkinter as tk
 from pathlib import Path
 from pey_client import PeyCodiClient
@@ -7,10 +7,10 @@ BASE_DIR = Path(__file__).resolve().parent
 COBRO_FILE = BASE_DIR / "cobro_actual.json"
 
 
-class KioscoCoDiDemo:
+class RockoPayKioscoDemo:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Rockola CoDiPay - Demo Kiosco")
+        self.root.title("RockoPay MX - Kiosco CoDi con API Pey")
         self.root.geometry("460x680")
         self.root.configure(bg="#12161f")
 
@@ -24,7 +24,7 @@ class KioscoCoDiDemo:
     def _construir_ui(self) -> None:
         tk.Label(
             self.root,
-            text="ROCKOLA CODIPAY",
+            text="ROCKOPAY MX",
             font=("Segoe UI", 20, "bold"),
             fg="#00e5ff",
             bg="#12161f",
@@ -41,8 +41,8 @@ class KioscoCoDiDemo:
 
         self.lbl_info = tk.Label(
             self.root,
-            text="Paquete: $10 MXN = 3 creditos",
-            font=("Segoe UI", 11),
+            text="Cobro via API Pey usando CoDi ($0.01 MXN = 3 creditos)",
+            font=("Segoe UI", 10),
             fg="#e2e8f0",
             bg="#12161f",
         )
@@ -78,7 +78,7 @@ class KioscoCoDiDemo:
 
         btn_pagar = tk.Button(
             self.root,
-            text="SIMULAR PAGO CODI RECIBIDO (+3 CREDITOS)",
+            text="SIMULAR PAGO VIA API PEY (+3 CREDITOS)",
             font=("Segoe UI", 11, "bold"),
             bg="#16a34a",
             fg="#ffffff",
@@ -108,7 +108,7 @@ class KioscoCoDiDemo:
 
         btn_nuevo = tk.Button(
             self.root,
-            text="GENERAR NUEVO QR ($10 MXN)",
+            text="GENERAR NUEVO QR ($0.01 MXN)",
             font=("Segoe UI", 10, "bold"),
             bg="#2563eb",
             fg="#ffffff",
@@ -146,7 +146,7 @@ class KioscoCoDiDemo:
             self.canvas_qr.create_text(
                 130,
                 130,
-                text=f"QR CODI SIMULADO\n\n{texto}",
+                text=f"QR DE PRUEBA (CODI / PEY)\n\n{texto}",
                 fill="#0f172a",
                 font=("Consolas", 9, "bold"),
                 width=230,
@@ -155,7 +155,7 @@ class KioscoCoDiDemo:
 
     def _nuevo_cobro(self) -> None:
         res = self.cliente.crear_qr_codi(
-            amount=10,
+            amount=0.01,
             concept="Rocola 3 creditos",
             creditos=3,
             expiration=360,
@@ -196,9 +196,13 @@ class KioscoCoDiDemo:
 
 def main() -> None:
     root = tk.Tk()
-    KioscoCoDiDemo(root)
+    RockoPayKioscoDemo(root)
     root.mainloop()
 
 
 if __name__ == "__main__":
     main()
+
+
+
+

@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import time
 from pathlib import Path
@@ -17,7 +17,7 @@ EVENTO_CREDITO_FILE = BASE_DIR / "credito_evento.json"
 MONTO_PAQUETE_PRUEBA = 0.01
 CREDITOS_POR_PAQUETE = 3
 
-app = FastAPI(title="Rockola CoDiPay Webhook Server")
+app = FastAPI(title="RockoPay MX Webhook Server")
 
 
 def _cargar_pagos() -> list:
@@ -38,7 +38,7 @@ def _guardar_pagos(items: list) -> None:
 async def estado() -> Dict[str, Any]:
     pagos = _cargar_pagos()
     return {
-        "servicio": "Rockola CoDiPay Webhook",
+        "servicio": "RockoPay MX Webhook",
         "estado": "activo",
         "pagos_registrados": len(pagos),
     }
@@ -110,5 +110,5 @@ async def recibir_webhook(request: Request) -> Dict[str, Any]:
 if __name__ == "__main__":
     host = os.getenv("LOCAL_HOST", "0.0.0.0").strip() or "0.0.0.0"
     port = int(os.getenv("LOCAL_PORT", "8000").strip() or "8000")
-    print(f"Servidor CoDiPay escuchando en http://{host}:{port}/webhooks ...")
+    print(f"Servidor RockoPay MX escuchando en http://{host}:{port}/webhooks ...")
     uvicorn.run(app, host=host, port=port, log_level="info")
