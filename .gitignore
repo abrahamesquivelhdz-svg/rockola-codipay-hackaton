@@ -15,3 +15,11 @@ evento_credito_codi.json
 __pycache__/
 *.pyc
 .env
+
+config_rokola.json
+credito_evento.json
+estado_rokola.json
+pagos_recibidos.json
+saldo_codi.json.bak
+error.log
+*.bak
