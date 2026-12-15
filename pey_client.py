@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import time
 import uuid
@@ -115,7 +115,7 @@ class PeyCodiClient:
 
 def main() -> None:
     cliente = PeyCodiClient()
-    print("=== PRUEBA PEY CODI CLIENT (SIMULADOR / LIVE) ===")
+    print("=== PRUEBA ROCKOPAY MX CLIENTE CODI / PEY ===")
     res = cliente.crear_qr_codi(
         amount=0.01,
         concept="Rocola 3 creditos",

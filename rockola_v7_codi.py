@@ -267,7 +267,7 @@ def crear_superficie_qr(texto_qr, tamano=210):
     pygame.draw.rect(sup, (0, 0, 0, 255), (14, tamano - 56, 42, 42), 5)
     pygame.draw.rect(sup, (0, 0, 0, 255), (24, tamano - 46, 22, 22))
 
-    rt1 = fuente_f.render("CODI / PEY QR", True, (15, 23, 42))
+    rt1 = fuente_f.render("QR CODI (API PEY)", True, (15, 23, 42))
     sup.blit(rt1, (tamano // 2 - rt1.get_width() // 2, tamano // 2 - 22))
     rt2 = fuente_f.render("instala: pip install qrcode", True, (71, 85, 105))
     sup.blit(rt2, (tamano // 2 - rt2.get_width() // 2, tamano // 2 + 4))
@@ -2575,7 +2575,7 @@ def main():
             pantalla.blit(crear_panel_sombra(bw_q, bh_q, 18, PANEL, (0, 0, 0, 140), 8), (bx_q, by_q))
             pygame.draw.rect(pantalla, ACENTO, (bx_q, by_q, bw_q, bh_q), 3, border_radius=18)
 
-            t_q1 = fuente_sub.render("COBRO CODI (API PEY)", True, ACENTO)
+            t_q1 = fuente_sub.render("COBRO QR CODI / PEY", True, ACENTO)
             pantalla.blit(t_q1, (bx_q + bw_q // 2 - t_q1.get_width() // 2, by_q + 14))
 
             monto_str = formatear_monto_mxn(qr_overlay_cobro.get("amount", MONTO_PAQUETE_CODI))
@@ -2639,3 +2639,4 @@ if __name__ == "__main__":
         except Exception:
             pass
         sys.exit(1)
+
