@@ -7,3 +7,11 @@ venv/
 .venv/
 build/
 dist/
+cobro_actual.json
+qr_prueba.png
+saldo_codi.json
+pagos_codi.json
+evento_credito_codi.json
+__pycache__/
+*.pyc
+.env
